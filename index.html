@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.png" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mandfar Group — Delivering Integrated Mining, Civil Construction and Energy Solutions</title>
+<meta name="description" content="Mandfar Group delivers integrated contract mining, civil construction, and electro-mechanical solutions across Southern Africa. ISO-certified. Proven at scale.">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* Homepage extras */
+.services-overview{background:var(--dark-2);}
+.services-tabs{display:flex;gap:4px;background:rgba(255,255,255,.04);border-radius:100px;padding:4px;margin:40px 0 48px;width:fit-content;}
+.services-tab{padding:10px 28px;border-radius:100px;font-size:.85rem;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.5);transition:color .3s,background .3s;cursor:none;}
+.services-tab.active{background:var(--green);color:var(--white);}
+.services-content{display:none;}
+.services-content.active{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.services-visual{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;}
+.services-visual-bg{position:absolute;inset:0;background-size:cover;background-position:center;height:100%;}
+.services-visual-bg img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.services-visual-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,59,73,.6) 0%,transparent 100%);}
+.services-info h3{font-size:2rem;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:16px;}
+.services-info p{font-size:.95rem;font-weight:300;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:28px;}
+.services-list{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;}
+.service-item{display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:400;color:rgba(255,255,255,.75);}
+.service-item::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;}
+.cta-band{background-image: url('assets/plantfreda.jpg'); background-position: center; background-attachment: fixed; background-size: cover; position:relative;overflow:hidden;margin-top:80px;padding:60px 0;}
+.cta-band::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,175,102,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,175,102,.05) 1px,transparent 1px);background-size:60px 60px;}
+.cta-band-inner{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;}
+.cta-band h2{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;max-width:600px;line-height:1.1;}
+.cta-band h2 .accent{color:var(--green);}
+.cta-band-actions{display:flex;gap:16px;flex-wrap:wrap;}
+@media(max-width:900px){.services-content.active{grid-template-columns:1fr;}.cta-band-inner{flex-direction:column;align-items:flex-start;}}
+@media(max-width:640px){.services-tabs{flex-wrap:wrap;border-radius:12px;}.services-tab{border-radius:8px;}}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="page-loader">
+  <img src="assets/mainlogo.png" alt="Mandfar Group" class="loader-logo">
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-follower"></div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo"><img src="assets/mainlogo.png" alt="Mandfar Group"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li>
+    <li class="nav-dropdown"><a href="#">Divisions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></a>
+      <div class="dropdown-menu">
+        <a href="mining.html"><span class="dropdown-dot" style="background:var(--gold)"></span>Contract Mining</a>
+        <a href="construction.html"><span class="dropdown-dot" style="background:var(--orange)"></span>Construction &amp; Civils</a>
+        <a href="electro-mechanical.html"><span class="dropdown-dot" style="background:var(--blue)"></span>Electro-Mechanical</a>
+      </div>
+    </li>
+    <li><a href="sheq.html">SHEQ</a></li><li><a href="vacancies.html" class="active">Vacancies</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta"><a href="contact.html" class="btn-nav">Get In Touch</a></div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="mining.html">Contract Mining</a>
+  <a href="construction.html">Construction</a>
+  <a href="electro-mechanical.html">Electro-Mechanical</a>
+  <a href="sheq.html">SHEQ</a>
+  <a href="vacancies.html">Vacancies</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"><img src="assets/herotruck.jpg" alt="Hero Image"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag"></div>
+    <h1 class="hero-title">
+      <span class="hero-title-line"><span>Delivering</span></span>
+      <span class="hero-title-line">
+        <span>Integrated 
+          <span class="accent" style="display:inline-flex; align-items:center;">
+            <span class="cw-slot">
+              <div class="cw-track" id="cwt">
+                <span class="cw-item" style="color: var(--blue);">ENERGY</span>
+                <span class="cw-item" style="color: var(--gold);">MINING</span>
+                <span class="cw-item" style="color: var(--orange);">INFRASTRUCTURE</span>
+              </div>
+            </span>
+          </span>
+        </span>
+      </span>
+      <span class="hero-title-line"><span>Solutions</span></span>
+    </h1>
+    <p class="hero-desc">Mandfar Group is a specialized services partner delivering end-to-end solutions across three core divisions: Energy Solutions, Infrastructure Development, and Mining.</p>
+    <div class="hero-actions">
+      <a href="about.html" class="btn-primary">Discover Our Group <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="services.html" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num"><span data-counter data-target="6" data-suffix="+">6+</span></div>
+      <div class="hero-stat-label">Years Experience</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num"><span data-counter data-target="15" data-suffix="+">15+</span></div>
+      <div class="hero-stat-label">Projects Delivered</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num"><span data-counter data-target="3" data-suffix="">3</span></div>
+      <div class="hero-stat-label">ISO Certifications</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- About Strip -->
+<section class="section about-strip">
+  <div class="about-strip-inner">
+    <div class="about-strip-text">
+      <p class="section-label reveal">Who We Are</p>
+      <h2 class="section-title reveal delay-1">Proven Project <span class="accent">Delivery</span></h2>
+      <p class="reveal delay-2">Mandfar Group combines proven project delivery, experienced technical teams, and a strong asset base under one focused brand specializing in energy solutions, infrastructure development, and mining operations across Southern Africa.</p>
+      <p class="reveal delay-3">With deep expertise spanning contract mining, construction and civils, and electro-mechanical engineering, Mandfar Group delivers high-impact projects across gold, lithium, chrome, energy, and large-scale infrastructure with an uncompromising commitment to safety, quality, and operational excellence.</p>
+      <div class="about-strip-stats">
+        <div class="stat-card reveal delay-1">
+          <div class="stat-card-num" data-counter data-target="250" data-suffix="+">250+</div>
+          <div class="stat-card-label">Skilled Professionals</div>
+        </div>
+        <div class="stat-card reveal delay-2">
+          <div class="stat-card-num" data-counter data-target="1" data-suffix="">1</div>
+          <div class="stat-card-label">Active Countries</div>
+        </div>
+        <div class="stat-card reveal delay-3">
+          <div class="stat-card-num" data-counter data-target="100" data-suffix="M+">$100M+</div>
+          <div class="stat-card-label">Projects Value</div>
+        </div>
+        <div class="stat-card reveal delay-4">
+          <div class="stat-card-num" data-counter data-target="0" data-suffix="">Zero</div>
+          <div class="stat-card-label">Lost Time Incidents</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-strip-visual reveal-right">
+      <div class="about-visual-bg"><img src="assets/closeshot.webp" alt="About Us"></div>
+      <div class="about-visual-grid"></div>
+      <div class="about-visual-content">
+        <div class="about-visual-badge">__ISO Certified</div>
+        <div class="about-visual-text">Unlocking Potential. Building Mining Operations, Energy Solutions, and Construction Projects That Last.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Divisions -->
+<section class="section divisions-section">
+  <div class="section-inner">
+    <p class="section-label reveal">Our Divisions</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+      <h2 class="section-title reveal delay-1">Three Pillars of <span class="accent">Excellence</span></h2>
+      <p class="section-sub reveal delay-2" style="margin-top:0;">Integrated capabilities across the fullenergy solutions, mining and infrastructure lifecycle.</p>
+    </div>
+    <div class="divisions-grid">
+      <!-- Mining -->
+      <div class="division-card division-mining reveal delay-1">
+        <div class="division-bg">
+          <div class="division-bg-img"><img src="assets/arielmineshot.webp" alt="Mining"></div>
+          <div class="division-pattern"></div>
+          <div class="division-bg-overlay"></div>
+        </div>
+        <img src="assets/mining.png" alt="Mandfar Contract Mining" class="division-logo">
+        <div class="division-content">
+          <div class="division-tag">Contract Mining</div>
+          <h3 class="division-title">Mandfar<br>Mining</h3>
+          <p class="division-desc">Operational mining support services from open-cast contract mining to load &amp; haul, drilling, blasting, and mine site preparation.</p>
+          <div class="division-services">
+            <span class="division-service-tag">Open-cast Mining</span>
+            <span class="division-service-tag">Load &amp; Haul</span>
+            <span class="division-service-tag">Drilling</span>
+            <span class="division-service-tag">Blasting</span>
+          </div>
+          <a href="mining.html" class="division-cta">
+            Explore Division
+            <div class="division-cta-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+      <!-- Construction -->
+      <div class="division-card division-construction reveal delay-2">
+        <div class="division-bg">
+          <div class="division-bg-img"><img src="assets/construction-worker (1).webp" alt="Construction Worker"></div>
+          <div class="division-pattern"></div>
+          <div class="division-bg-overlay"></div>
+        </div>
+        <img src="assets/construction.png" alt="Mandfar Construction" class="division-logo">
+        <div class="division-content">
+          <div class="division-tag">Construction &amp; Civils</div>
+          <h3 class="division-title">Mandfar<br>Construction</h3>
+          <p class="division-desc">Mandfar Group delivers infrastructure development — from access roads and bulk earthworks to road construction and industrial platforms.</p>
+          <div class="division-services">
+            <span class="division-service-tag">Earthworks</span>
+            <span class="division-service-tag">Road Construction</span>
+            <span class="division-service-tag">Infrastructure</span>
+          </div>
+          <a href="construction.html" class="division-cta">
+            Explore Division
+            <div class="division-cta-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+      <!-- Electro -->
+      <div class="division-card division-electro reveal delay-3">
+        <div class="division-bg">
+          <div class="division-bg-img"><img src="assets/professional-calibrating-vacuum-pump.webp" alt="Electro-Mechanical"></div>
+          <div class="division-pattern"></div>
+          <div class="division-bg-overlay"></div>
+        </div>
+        <img src="assets/electromechanical.png" alt="Mandfar Electro-Mechanical" class="division-logo">
+        <div class="division-content">
+          <div class="division-tag">Electro-Mechanical</div>
+          <h3 class="division-title">Mandfar<br>Electro</h3>
+          <p class="division-desc">Specialist engineering &amp; power solutions including solar PV plants, substations, electro-mechanical installations and geotechnical services.</p>
+          <div class="division-services">
+            <span class="division-service-tag">Solar PV</span>
+            <span class="division-service-tag">Substations</span>
+            <span class="division-service-tag">Power Infrastructure</span>
+          </div>
+          <a href="electro-mechanical.html" class="division-cta">
+            Explore Division
+            <div class="division-cta-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Overview -->
+<section class="section services-overview">
+  <div class="section-inner">
+    <p class="section-label reveal">What We Do</p>
+    <h2 class="section-title reveal delay-1">Core <span class="accent">Services</span></h2>
+    <div class="services-tabs">
+      <button class="services-tab active" data-tab="tab-mining">Contract Mining</button>
+      <button class="services-tab" data-tab="tab-construction">Construction</button>
+      <button class="services-tab" data-tab="tab-electro">Electro-Mechanical</button>
+    </div>
+
+    <div class="services-content active" id="tab-mining">
+      <div class="services-visual reveal-left">
+        <div class="services-visual-bg mining-bg-1"><img src="assets/miningshot.webp" alt="Mining"></div>
+        <div class="services-visual-overlay"></div>
+        <div style="position:absolute;bottom:20px;left:20px;z-index:2;">
+          <img src="assets/mining.png" style="height:24px;opacity:.8;">
+        </div>
+      </div>
+      <div class="services-info reveal-right">
+        <p class="section-label">Operational Excellence</p>
+        <h3>Contract Mining</h3>
+        <p>Mandfar Mining delivers comprehensive open-cast contract mining operations with state-of-the-art equipment and highly experienced operational teams across gold, lithium, and chrome operations.</p>
+        <ul class="services-list">
+          <li class="service-item">Open-cast contract mining operations</li>
+          <li class="service-item">Load &amp; haul operations management</li>
+          <li class="service-item">Drilling &amp; blasting services</li>
+          <li class="service-item">Ore handling &amp; stockpiling</li>
+          <li class="service-item">Mine site preparation &amp; maintenance</li>
+        </ul>
+        <a href="mining.html" class="btn-primary">View Mining Division <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="services-content" id="tab-construction">
+      <div class="services-visual reveal-left">
+        <div class="services-visual-bg construction-bg-1"><img src="assets/working-hard-building-man-construction-worker.webp" alt="Construction Worker"></div>
+        <div class="services-visual-overlay" style="background:linear-gradient(135deg,rgba(224,99,37,.3) 0%,transparent 100%)"></div>
+        <div style="position:absolute;bottom:20px;left:20px;z-index:2;">
+          <img src="assets/construction.png" style="height:24px;opacity:.8;">
+        </div>
+      </div>
+      <div class="services-info reveal-right">
+        <p class="section-label">Build With Precision</p>
+        <h3>Construction &amp; Civils</h3>
+        <p>Mandfar Group delivers infrastructure development — from access roads and bulk earthworks to road construction and industrial platforms.</p>
+        <ul class="services-list">
+          <li class="service-item"> Fully cycle Housing construction</li>
+          <li class="service-item">Bulk earthworks &amp; excavation</li>
+          <li class="service-item">Road construction &amp; surfacing</li>
+          <li class="service-item">Drainage, culverts &amp; concrete works</li>
+          <li class="service-item">Industrial platforms &amp; land servicing</li>
+        </ul>
+        <a href="construction.html" class="btn-primary">View Construction Division <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="services-content" id="tab-electro">
+      <div class="services-visual reveal-left">
+        <div class="services-visual-bg electro-bg-1"><img src="assets/person-near-alternative-energy-plant.webp" alt="Electro-Mechanical"></div>
+        <div class="services-visual-overlay" style="background:linear-gradient(135deg,rgba(0,153,214,.3) 0%,transparent 100%)"></div>
+        <div style="position:absolute;bottom:20px;left:20px;z-index:2;">
+          <img src="assets/electromechanical.png" style="height:24px;opacity:.8;">
+        </div>
+      </div>
+      <div class="services-info reveal-right">
+        <p class="section-label">Power &amp; Engineering</p>
+        <h3>Electro-Mechanical &amp; Energy</h3>
+        <p>Mandfar Electro delivers specialist engineering and power solutions, from solar PV plants and substations to electro-mechanical installations and piling services.</p>
+        <ul class="services-list">
+          <li class="service-item">Electro-mechanical installations</li>
+          <li class="service-item">Solar PV plants &amp; power infrastructure</li>
+          <li class="service-item">Substations &amp; transmission lines</li>
+          <li class="service-item">Piling &amp; geotechnical services</li>
+          <li class="service-item">Heavy plant &amp; specialist equipment hire</li>
+        </ul>
+        <a href="electro-mechanical.html" class="btn-primary">View Electro Division <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ISO Certifications -->
+<section class="section iso-section">
+  <div class="section-inner">
+    <div class="iso-inner">
+      <div class="iso-heading reveal-left">
+        <p class="section-label">World Class Standards</p>
+        <h2 class="section-title">ISO-Certified <span class="accent">Excellence</span></h2>
+        <p>Mandfar Group operates under a fully implemented Integrated Management System (IMS), delivering safe, compliant and world-class project execution.</p>
+      </div>
+      <div class="iso-cards">
+        <div class="iso-card reveal delay-1">
+          <div class="iso-badge"><i class="fa-notdog fa-solid fa-gear" style="color: #00af66;"></i></div>
+          <div class="iso-num">ISO 9001</div>
+          <div class="iso-name">Quality Management</div>
+          <div class="iso-desc">Consistent delivery of products and services that meet customer and regulatory requirements.</div>
+        </div>
+        <div class="iso-card reveal delay-2">
+          <div class="iso-badge"><i class="fa-solid fa-leaf" style="color: #00af66;"></i></div>
+          <div class="iso-num">ISO 14001</div>
+          <div class="iso-name">Environmental Management</div>
+          <div class="iso-desc">Minimising environmental footprint through systematic environmental management practices.</div>
+        </div>
+        <div class="iso-card reveal delay-3">
+          <div class="iso-badge"><i class="fa-solid fa-shield" style="color: #00af66;"></i></div>
+          <div class="iso-num">ISO 45001</div>
+          <div class="iso-name">Occupational Health &amp; Safety</div>
+          <div class="iso-desc">Providing safe and healthy workplaces by preventing work-related injury and ill health.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<section class="section partners-section">
+  <div class="section-inner">
+    <p class="section-label reveal" style="justify-content:center;">Our Partners &amp; Clients</p>
+    <h2 class="section-title reveal delay-1" style="text-align:center;">Trusted By Industry <span class="accent">Leaders</span></h2>
+  </div>
+  <div class="partners-track-wrap" style="margin-top:48px;">
+      <div class="partners-track" style="background-color: rgb(255, 255, 255);">
+      <div class="partner-placeholder"><img src="assets/companylogos/fossilLogo.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/construction.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/gambate.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/zimasco.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/freda.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/khayah.png" style='height: 48px;'></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/zimplats.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/kuvimba.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/bnc logo.webp" style="height: 78px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/bankabc.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/urban.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/genesis.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/masimba.png" style="height: 78px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/ministry.png" style="height: 48px;"></div>
+      <div class="partner-placeholder"><img src="assets/companylogos/jecca.png" style="height: 48px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Band -->
+<section class="section cta-band">
+  <div class="section-inner cta-band-inner">
+    <h2 class="reveal">Partner with Mandfar Group to deliver <span class="accent">Reliable, Scalable</span> and Compliant Energy and Mining Solutions</h2>
+    <div class="cta-band-actions reveal delay-2">
+      <a href="contact.html" class="btn-primary">Start a Conversation <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="about.html" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/mainlogo.png" alt="Mandfar Group">
+        <p>Mandfar Group is Southern Africa’s specialised partner, delivering end‑to‑end Mining, Energy, and Construction solutions across the lifecycle.</p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/mandfar-construction/" class="social-link" target="_blank" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/mandfar.zw" target="_blank" class="social-link" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          <a href="https://www.facebook.com/share/18WbwpHZFc/" target="_blank" class="social-link" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="sheq.html">SHEQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Divisions</h4>
+        <a href="mining.html">Contract Mining</a>
+        <a href="construction.html">Construction &amp; Civils</a>
+        <a href="electro-mechanical.html">Electro-Mechanical</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">42 Macchlery Avenue, Eastlea<br>Harare, Zimbabwe</a>
+        <a href="mailto:info@mandfar.co.zw">info@mandfar.co.zw</a>
+        <a href="tel:+263787884991">+263 78 788 4991</a>
+        <a href="http://www.mandfar.co.zw">www.mandfar.co.zw</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Mandfar Group. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Social Side Panel ─────────────────────── -->
+<div class="social-side-panel" id="social-side-panel" aria-label="Follow us on social media">
+  <div class="social-panel-label">Follow Us</div>
+  <a href="https://www.instagram.com/mandfar.zw" target="_blank" rel="noopener" class="social-panel-btn social-panel-instagram" aria-label="Instagram" data-hover>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+  </a>
+  <a href="https://www.facebook.com/share/18WbwpHZFc/" target="_blank" rel="noopener" class="social-panel-btn social-panel-facebook" aria-label="Facebook" data-hover>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+  </a>
+  <a href="https://www.linkedin.com/company/mandfar-construction/" target="_blank" rel="noopener" class="social-panel-btn social-panel-linkedin" aria-label="LinkedIn" data-hover>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+  </a>
+</div>
+
+<!-- ── Social Toast Notification Container ───── -->
+<div class="social-toast-container" id="social-toast-container" aria-live="polite" aria-label="New social media posts"></div>
+
+<script src="js/canvas.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.png" />
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore current vacancies at Mandfar Group. Join our team across Contract Mining, Construction & Civils, and Electro-Mechanical divisions in Africa.">
+<title>Vacancies — Mandfar Group</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-follower"></div>
+<nav id="navbar">
+  <a href="index.html" class="nav-logo"><img src="assets/mainlogo.png" alt="Mandfar Group"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li>
+    <li class="nav-dropdown"><a href="#">Divisions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></a>
+      <div class="dropdown-menu">
+        <a href="mining.html"><span class="dropdown-dot" style="background:var(--gold)"></span>Contract Mining</a>
+        <a href="construction.html"><span class="dropdown-dot" style="background:var(--orange)"></span>Construction &amp; Civils</a>
+        <a href="electro-mechanical.html"><span class="dropdown-dot" style="background:var(--blue)"></span>Electro-Mechanical</a>
+      </div>
+    </li>
+    <li><a href="sheq.html">SHEQ</a></li><li><a href="vacancies.html" class="active">Vacancies</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta"><a href="contact.html" class="btn-nav">Get In Touch</a></div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+  <a href="mining.html">Contract Mining</a><a href="construction.html">Construction</a>
+  <a href="electro-mechanical.html">Electro-Mechanical</a><a href="sheq.html">SHEQ</a>
+  <a href="vacancies.html">Vacancies</a><a href="contact.html">Contact</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg subco-hero-electro"></div>
+  <div class="page-hero-overlay"><img src="assets/aerial-view-solar-power-plant.webp" alt="Careers at Mandfar Group"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="page-hero-content">
+    <h1>Current <br><span style="color:var(--green-light); ">Vacancies</span></h1>
+    <p class="page-hero-sub">Build your career with Southern Africa's specialised partner in Mining, Energy, and Construction.</p>
+  </div>
+</div>
+
+<!-- Intro -->
+<section class="section" style="background:var(--dark-2);">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;" class="responsive-grid">
+      <div>
+        <p class="section-label reveal" style="color:var(--green-light);">Join Our Team</p>
+        <h2 class="section-title reveal delay-1">Careers at <span style="color:var(--green-light);">Mandfar</span></h2>
+        <p class="section-sub reveal delay-2" style="max-width:100%;">We're always looking for skilled, driven professionals to join our growing team across Contract Mining, Construction &amp; Civils, and Electro-Mechanical divisions.</p>
+        <p style="font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8;margin-top:16px;" class="reveal delay-3">Browse our open positions below and submit your application. We review every application and will contact shortlisted candidates directly.</p>
+        <div style="display:flex;gap:32px;margin-top:40px;flex-wrap:wrap;" class="reveal delay-4">
+          <div><div style="font-size:2rem;font-weight:900;color:var(--green-light);" data-counter data-target="3" data-suffix="">3</div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.45);margin-top:4px;">Open Roles</div></div>
+          <div><div style="font-size:2rem;font-weight:900;color:var(--green-light);" data-counter data-target="3" data-suffix="">3</div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.45);margin-top:4px;">Divisions Hiring</div></div>
+          <div><div style="font-size:2rem;font-weight:900;color:var(--green-light);" data-counter data-target="10" data-suffix="+">10+</div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.45);margin-top:4px;">Engineers on Team</div></div>
+        </div>
+      </div>
+      <div style="position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;" class="reveal-right">
+        <div style="position:absolute;inset:0;" class="electro-bg-1"><img src="assets/engineersonsite.jpeg" alt="Mandfar Team on Site"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.4) 0%,transparent 60%);"></div>
+        <div style="position:absolute;bottom:24px;left:24px;z-index:2;">
+          <div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:8px;">Life at Mandfar</div>
+          <div style="font-size:1.2rem;font-weight:700;">A Team Built on Expertise</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Open Positions -->
+<section class="section" style="background:var(--dark);">
+  <div class="section-inner">
+    <p class="section-label reveal">Open Positions</p>
+    <h2 class="section-title reveal delay-1">Current <span class="accent">Vacancies</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-top:48px;">
+
+      <div class="value-card reveal delay-1" style="border-color:rgba(0,153,214,.15);">
+        <div class="value-icon" style="background:rgba(0,153,214,.1);"><i class="fa-solid fa-bolt" style="color:#0099d6;"></i></div>
+        <div class="value-title">Electro-Mechanical Engineer</div>
+        <p class="value-desc">Lead installation and commissioning of solar PV plants, substations, and industrial electro-mechanical systems.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0;font-size:.75rem;color:rgba(255,255,255,.5);">
+          <span><i class="fa-solid fa-location-dot" style="color:var(--green-light);"></i> Harare, Zimbabwe</span>
+          <span><i class="fa-solid fa-briefcase" style="color:var(--green-light);"></i> Full-Time</span>
+        </div>
+        <a href="#apply" class="btn-nav" style="display:inline-block;margin-top:8px;">Apply Now</a>
+      </div>
+
+      <div class="value-card reveal delay-2" style="border-color:rgba(212,175,55,.15);">
+        <div class="value-icon" style="background:rgba(212,175,55,.1);"><i class="fa-solid fa-truck-monster" style="color:var(--gold);"></i></div>
+        <div class="value-title">Mining Plant Operator</div>
+        <p class="value-desc">Operate and maintain heavy mining plant and equipment on active contract mining sites in line with SHEQ standards.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0;font-size:.75rem;color:rgba(255,255,255,.5);">
+          <span><i class="fa-solid fa-location-dot" style="color:var(--gold);"></i> Mashonaland West, Zimbabwe</span>
+          <span><i class="fa-solid fa-briefcase" style="color:var(--gold);"></i> Full-Time</span>
+        </div>
+        <a href="#apply" class="btn-nav" style="display:inline-block;margin-top:8px;">Apply Now</a>
+      </div>
+
+      <div class="value-card reveal delay-3" style="border-color:rgba(255,140,66,.15);">
+        <div class="value-icon" style="background:rgba(255,140,66,.1);"><i class="fa-solid fa-helmet-safety" style="color:var(--orange);"></i></div>
+        <div class="value-title">SHEQ Officer</div>
+        <p class="value-desc">Champion safety, health, environment, and quality standards across construction and civils project sites.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0;font-size:.75rem;color:rgba(255,255,255,.5);">
+          <span><i class="fa-solid fa-location-dot" style="color:var(--orange);"></i> Harare, Zimbabwe</span>
+          <span><i class="fa-solid fa-briefcase" style="color:var(--orange);"></i> Full-Time</span>
+        </div>
+        <a href="#apply" class="btn-nav" style="display:inline-block;margin-top:8px;">Apply Now</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Why Join Us -->
+<section class="section" style="background:var(--dark-2);">
+  <div class="section-inner">
+    <p class="section-label reveal">Why Mandfar</p>
+    <h2 class="section-title reveal delay-1">Why Join <span class="accent">Our Team</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:48px;">
+      <div class="value-card reveal delay-1" style="border-color:rgba(0,153,214,.15);">
+        <div class="value-icon" style="background:rgba(0,153,214,.1);"><i class="fa-solid fa-arrow-trend-up" style="color:#0099d6;"></i></div>
+        <div class="value-title">Growth &amp; Development</div>
+        <p class="value-desc">Hands-on experience across major energy, mining, and construction projects with continuous learning opportunities.</p>
+      </div>
+      <div class="value-card reveal delay-2" style="border-color:rgba(0,153,214,.15);">
+        <div class="value-icon" style="background:rgba(0,153,214,.1);"><i class="fa-solid fa-users" style="color:#0099d6;"></i></div>
+        <div class="value-title">A Skilled, Driven Team</div>
+        <p class="value-desc">Work alongside experienced engineers and technicians delivering large-scale infrastructure across Africa.</p>
+      </div>
+      <div class="value-card reveal delay-3" style="border-color:rgba(0,153,214,.15);">
+        <div class="value-icon" style="background:rgba(0,153,214,.1);"><i class="fa-solid fa-shield-halved" style="color:#0099d6;"></i></div>
+        <div class="value-title">Safety First Culture</div>
+        <p class="value-desc">Robust SHEQ standards protect our people, our clients, and our communities on every site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Application Form -->
+<section class="section" id="apply" style="background:var(--dark);">
+  <div class="section-inner">
+    <p class="section-label reveal">Apply Today</p>
+    <h2 class="section-title reveal delay-1">Submit Your <span class="accent">Application</span></h2>
+    <p class="section-sub reveal delay-2" style="max-width:640px;">Fill in the form below to apply for a current vacancy, or send us your CV for future opportunities. Fields marked * are required.</p>
+
+    <form id="applyForm" style="max-width:720px;margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="reveal delay-3">
+      <div style="grid-column:1/2;">
+        <label style="display:block;font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:8px;">Full Name *</label>
+        <input type="text" name="name" required style="width:100%;padding:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);color:#fff;">
+      </div>
+      <div style="grid-column:2/3;">
+        <label style="display:block;font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:8px;">Email Address *</label>
+        <input type="email" name="email" required style="width:100%;padding:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);color:#fff;">
+      </div>
+      <div style="grid-column:1/2;">
+        <label style="display:block;font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:8px;">Phone Number *</label>
+        <input type="tel" name="phone" required style="width:100%;padding:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);color:#fff;">
+      </div>
+      <div style="grid-column:2/3;">
+        <label style="display:block;font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:8px;">Position Applying For *</label>
+        <select name="position" required style="width:100%;padding:14px;background:rgba(0, 0, 0, 0);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);color:#fff;">
+          <option value="">Select a position</option>
+          <option>Electro-Mechanical Engineer</option>
+          <option>Mining Plant Operator</option>
+          <option>SHEQ Officer</option>
+          <option>Other / General Application</option>
+        </select>
+      </div>
+      <div style="grid-column:1/3;">
+        <label style="display:block;font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:8px;">Cover Message</label>
+        <textarea name="message" rows="5" style="width:100%;padding:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);color:#fff;resize:vertical;"></textarea>
+      </div>
+      <div style="grid-column:1/3;">
+        <label style="display:block;font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:8px;">Attach CV (PDF/DOC) *</label>
+        <input type="file" name="cv" required accept=".pdf,.doc,.docx" style="width:100%;padding:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);color:#fff;">
+      </div>
+      <!-- Honeypot field: hidden from real users, bots often fill it in -->
+      <div style="position:absolute;left:-9999px;" aria-hidden="true">
+        <label>Website</label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <div style="grid-column:1/3;">
+        <button type="submit" id="applySubmitBtn" class="btn-nav" style="padding:14px 32px;border:none;cursor:pointer;">Submit Application</button>
+        <div id="applyFormStatus" style="margin-top:16px;font-size:.9rem;"></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+document.getElementById('applyForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('applySubmitBtn');
+  const status = document.getElementById('applyFormStatus');
+
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  status.textContent = '';
+  status.style.color = '';
+
+  try {
+    const response = await fetch('send-application.php', {
+      method: 'POST',
+      body: new FormData(form)
+    });
+    const data = await response.json();
+
+    if (data.ok) {
+      status.style.color = 'var(--green-light)';
+      status.textContent = "Thanks — your application has been sent. We'll be in touch if you're shortlisted.";
+      form.reset();
+    } else {
+      status.style.color = '#ff6b6b';
+      status.textContent = data.error || 'Something went wrong. Please try again.';
+    }
+  } catch (err) {
+    status.style.color = '#ff6b6b';
+    status.textContent = 'Could not reach the server. Please check your connection and try again.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Submit Application';
+  }
+});
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/mainlogo.png" alt="Mandfar Group">
+        <p>Mandfar Group is Southern Africa's specialised partner, delivering end‑to‑end Mining, Energy, and Construction solutions across the lifecycle.</p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/mandfar-construction/" class="social-link" target="_blank" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/mandfar.zw" target="_blank" class="social-link" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          <a href="https://www.facebook.com/share/18WbwpHZFc/" target="_blank" class="social-link" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="sheq.html">SHEQ</a>
+        <a href="vacancies.html">Vacancies</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Divisions</h4>
+        <a href="mining.html">Contract Mining</a>
+        <a href="construction.html">Construction &amp; Civils</a>
+        <a href="electro-mechanical.html">Electro-Mechanical</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">42 McChlery Avenue, Eastlea<br>Harare, Zimbabwe</a>
+        <a href="mailto:info@mandfar.co.zw">info@mandfar.co.zw</a>
+        <a href="tel:+263787884991">+263 78 788 4991</a>
+        <a href="http://www.mandfar.co.zw">www.mandfar.co.zw</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Mandfar Group. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/canvas.js"></script><script src="js/main.js"></script>
+<style>@media(max-width:900px){.responsive-grid{grid-template-columns:1fr !important;}.responsive-grid-3{grid-template-columns:1fr !important;}}</style>
+</body></html>
