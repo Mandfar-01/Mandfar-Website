@@ -13,7 +13,7 @@
 $SMTP_HOST     = 'smtp.office365.com';        // Microsoft 365 / Outlook SMTP
 $SMTP_PORT     = 587;                          // STARTTLS port
 $SMTP_USERNAME = 'it@mandfar.co.zw';         // the mailbox you send FROM (must be a real Microsoft 365 mailbox)
-$SMTP_PASSWORD = 'Jerusalem15$'; // App Password, NOT your normal login password — see README.md
+$SMTP_PASSWORD = ''; // App Password, NOT your normal login password — see README.md
 $MAIL_TO       = 'it@mandfar.co.zw';         // where applications should land
 $MAIL_TO_NAME  = 'Mandfar Recruitment';
 $ALLOWED_ORIGIN = 'https://www.mandfar.co.zw'; // your live site origin, used for CORS + Referer check
